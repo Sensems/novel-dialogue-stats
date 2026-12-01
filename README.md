@@ -4,8 +4,10 @@
 
 一个零依赖的中文小说对白分析工具。统计对白条数、字数、占比、角色台词分布，并精确到**章节 / 行号 / 字符偏移**定位每一句话。
 
+两种用法，同一份代码：**当命令行工具跑**，或者**装成 Agent Skill**（本仓库就是 skill 结构）。
+
 ```bash
-python novel_dialogue_stats.py 小说.txt
+python scripts/novel_dialogue_stats.py 小说.txt
 ```
 
 ```
@@ -62,15 +64,27 @@ git clone https://github.com/Sensems/novel-dialogue-stats.git
 cd novel-dialogue-stats
 
 # 最简
-python novel_dialogue_stats.py 小说.txt
+python scripts/novel_dialogue_stats.py 小说.txt
 
 # 全套导出
-python novel_dialogue_stats.py 小说.txt \
+python scripts/novel_dialogue_stats.py 小说.txt \
   --md 报告.md \
   --csv 对白明细.csv \
   --index 角色定位.md \
   --db 小说.db
 ```
+
+### 装成 Agent Skill
+
+本仓库本身就是 skill 结构（`SKILL.md` + `scripts/` + `references/`），克隆到 skills 目录即可：
+
+```bash
+git clone https://github.com/Sensems/novel-dialogue-stats.git   ~/.workbuddy/skills/novel-dialogue-stats
+```
+
+重启会话后，说「统计这本小说的对白占比」「罗兰每句台词在哪」会自动触发，不用记命令。
+
+> `SKILL.md` 是给 agent 看的入口（触发条件、参数、踩坑提示），`README.md` 是给人看的。两者共用 `scripts/` 里的同一份脚本。
 
 ### 参数
 
@@ -118,7 +132,7 @@ print(text[3831:3831+40])   # “早一天晚一天有什么关系，”罗兰�
 ## SQLite
 
 ```bash
-python novel_dialogue_stats.py 小说.txt --db 小说.db
+python scripts/novel_dialogue_stats.py 小说.txt --db 小说.db
 ```
 
 库里有：
@@ -152,7 +166,7 @@ GROUP BY A, B ORDER BY turns DESC LIMIT 15;
 | ≥ 3 字 | `dlg_fts MATCH` | 0.2 ms |
 | 1~2 字 | `LIKE '%词%'` | 13 ms |
 
-更多查询见 [docs/queries.md](docs/queries.md)。
+更多查询见 [references/queries.md](references/queries.md)。
 
 ## 三个关键实现决策
 
@@ -210,7 +224,7 @@ jp_share = count(「) / (count(“) + count(「))
 
 ## 统计口径
 
-详见 [docs/metrics.md](docs/metrics.md)。要点：
+详见 [references/metrics.md](references/metrics.md)。要点：
 
 - 字数默认只数 CJK 字符，英文人名、数字、emoji 不计
 - 对白取最外层成对引号，内层并入父级，引号本身不计字
