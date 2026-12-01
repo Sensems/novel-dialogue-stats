@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 生成的产物（体积大、含原书内容，不入库）
+*.db
+*.db-journal
+*.db-wal
+*_报告.md
+*_明细.csv
+*_定位.md
+
+# 小说原文
+*.txt
+!requirements.txt
